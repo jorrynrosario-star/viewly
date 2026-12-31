@@ -303,8 +303,6 @@ function AuthForm() {
               Create new account
             </button>
           )}
-
-          <p className="text-xs text-white-600">Meta</p>
         </div>
       </div>
     </main>
