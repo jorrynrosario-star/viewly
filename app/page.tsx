@@ -303,6 +303,49 @@ function AuthForm() {
               Create new account
             </button>
           )}
+          {/* Bottom group pushed down with mt-auto */}
+<div className="mt-auto flex flex-col items-center gap-4 pb-2 pt-6">
+  {mode === 'login' && (
+    <button
+      type="button"
+      onClick={() => {
+        setMode('register');
+        setError(null);
+        setNotice(null);
+      }}
+      className="w-full rounded-xl border border-viewly-accentLight py-3 text-sm font-semibold text-viewly-accentLight hover:bg-viewly-accent/10"
+    >
+      Create new account
+    </button>
+  )}
+
+  <svg
+    className="h-4 w-auto text-gray-300"
+    viewBox="0 0 88 20"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-label="Meta"
+  >
+    <path
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M7.2 2C4.1 2 2 5.2 2 9.2c0 3.7 2.1 6.8 5.2 6.8 2.4 0 4.3-1.7 6.8-5.7 2.5 4 4.4 5.7 6.8 5.7 3.1 0 5.2-3.1 5.2-6.8C26 5.2 23.9 2 20.8 2c-2.3 0-4.2 1.6-6.8 5.5C11.4 3.6 9.5 2 7.2 2zm0 2.6c1.5 0 3 1.4 5.2 4.8-2.2 3.3-3.7 4-5.2 4-1.7 0-2.6-1.8-2.6-4.2 0-2.5.9-4.6 2.6-4.6zm13.6 0c1.7 0 2.6 2.1 2.6 4.6 0 2.4-.9 4.2-2.6 4.2-1.5 0-3-.7-5.2-4 2.2-3.4 3.7-4.8 5.2-4.8z"
+      fill="currentColor"
+      transform="translate(0, 1)"
+    />
+    <text
+      x="32"
+      y="15.5"
+      fill="currentColor"
+      fontSize="16"
+      fontWeight="500"
+      fontFamily="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+      letterSpacing="-0.2"
+    >
+      Meta
+    </text>
+  </svg>
+</div>
         </div>
       </div>
     </main>
