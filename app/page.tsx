@@ -305,20 +305,6 @@ function AuthForm() {
           )}
           {/* Bottom group pushed down with mt-auto */}
 <div className="mt-auto flex flex-col items-center gap-4 pb-2 pt-6">
-  {mode === 'login' && (
-    <button
-      type="button"
-      onClick={() => {
-        setMode('register');
-        setError(null);
-        setNotice(null);
-      }}
-      className="w-full rounded-xl border border-viewly-accentLight py-3 text-sm font-semibold text-viewly-accentLight hover:bg-viewly-accent/10"
-    >
-      Create new account
-    </button>
-  )}
-
   <svg
     className="h-4 w-auto text-gray-300"
     viewBox="0 0 88 20"
@@ -337,7 +323,7 @@ function AuthForm() {
       x="32"
       y="15.5"
       fill="currentColor"
-      fontSize="16"
+      fontSize="20"
       fontWeight="500"
       fontFamily="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
       letterSpacing="-0.2"
