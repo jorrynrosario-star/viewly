@@ -153,7 +153,7 @@ function AuthForm() {
         </div>
 
         {/* Brand mark */}
-        <div className="mt-10 mb-10 flex flex-col items-center">
+        <div className="mt-10 mb-20 flex flex-col items-center">
           <svg
             className="h-16 w-16"
             viewBox="0 0 24 24"
