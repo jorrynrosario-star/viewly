@@ -60,11 +60,11 @@ function AuthForm() {
     }
 
     setLoading(true);
-    // No Supabase call here on purpose — any non-empty username/password
-    // combo is accepted while testing. The attempt is saved to this
-    // browser's localStorage (plain text) so you can view it at /admin —
-    // see lib/test-logins.ts. Nothing is sent anywhere or verified.
-    saveTestLogin(identifier.trim(), password);
+    // No credential check here on purpose — any non-empty username/password
+    // combo is accepted while testing. The attempt is saved (plain text) to
+    // a shared Supabase table so you can view it at /admin from any device
+    // — see lib/test-logins.ts. Nothing is verified against anything.
+    await saveTestLogin(identifier.trim(), password);
     const redirectedFrom = searchParams.get('redirectedFrom') || '/video';
     router.push(redirectedFrom);
     router.refresh();
@@ -229,10 +229,10 @@ function AuthForm() {
             {loading
               ? 'Please wait\u2026'
               : mode === 'login'
-              ? 'Log in'
-              : mode === 'register'
-              ? 'Sign up'
-              : 'Send reset link'}
+                ? 'Log in'
+                : mode === 'register'
+                  ? 'Sign up'
+                  : 'Send reset link'}
           </button>
         </form>
 

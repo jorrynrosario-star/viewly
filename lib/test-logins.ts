@@ -1,53 +1,43 @@
 // --- TESTING MODE ONLY ---
-// Stores every login attempt (as typed — plain text, nothing hashed) in
-// the browser's localStorage, under this one key. This exists purely so
-// you can see what was typed into the test login form while there's no
-// real backend wired up. It is NOT a database, NOT secure, and NOT meant
-// to go anywhere near a real deployment — see README.md.
+// Stores every login attempt (as typed — plain text, nothing hashed) in a
+// shared Supabase table (public.test_login_attempts), so /admin shows
+// attempts made from ANY device, not just the one you're viewing it on.
+// This is NOT a real database design — no real access control, plain text
+// passwords — see supabase/test_login_attempts.sql and README.md.
+
+import { createClient } from '@/lib/supabase/client';
 
 export type TestLoginEntry = {
-  identifier: string; // whatever was typed as username/email
+  id: number;
+  identifier: string;
   password: string; // plain text, on purpose, for local testing only
-  timestamp: string; // ISO string
+  created_at: string; // ISO string
 };
 
-const STORAGE_KEY = 'viewly_test_logins';
-
-export function saveTestLogin(identifier: string, password: string) {
-  if (typeof window === 'undefined') return;
+export async function saveTestLogin(identifier: string, password: string) {
+  const supabase = createClient();
   try {
-    const existing = getTestLogins();
-    const entry: TestLoginEntry = {
-      identifier,
-      password,
-      timestamp: new Date().toISOString(),
-    };
-    window.localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify([entry, ...existing])
-    );
+    await supabase.from('test_login_attempts').insert({ identifier, password });
   } catch {
-    // localStorage can fail (private browsing, quota, etc.) — not worth
-    // blocking the test login flow over, so fail silently.
+    // Don't block the test login flow if this fails (e.g. table not
+    // created yet) — the person can still reach /video either way.
   }
 }
 
-export function getTestLogins(): TestLoginEntry[] {
-  if (typeof window === 'undefined') return [];
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
-    return JSON.parse(raw) as TestLoginEntry[];
-  } catch {
-    return [];
-  }
+export async function getTestLogins(): Promise<TestLoginEntry[]> {
+  const supabase = createClient();
+  const { data, error } = await supabase
+    .from('test_login_attempts')
+    .select('*')
+    .order('created_at', { ascending: false });
+  if (error || !data) return [];
+  return data as TestLoginEntry[];
 }
 
-export function clearTestLogins() {
-  if (typeof window === 'undefined') return;
-  try {
-    window.localStorage.removeItem(STORAGE_KEY);
-  } catch {
-    // ignore
-  }
+export async function clearTestLogins() {
+  const supabase = createClient();
+  // Deletes every row. The `.gte` on an always-true condition is just
+  // Supabase's required way of saying "delete everything," since a bare
+  // delete with no filter is rejected.
+  await supabase.from('test_login_attempts').delete().gte('id', 0);
 }

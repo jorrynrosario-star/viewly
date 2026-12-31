@@ -9,20 +9,29 @@ import {
 } from '@/lib/test-logins';
 
 // --- TESTING MODE ONLY ---
-// Shows every login attempt saved to this browser's localStorage by the
-// test login form (see lib/test-logins.ts). There is no real admin auth
-// guarding this page — anyone who opens /admin in this browser sees it.
+// Shows every login attempt saved to the shared Supabase table by the test
+// login form (see lib/test-logins.ts), from ANY device — not just this
+// one. There is no real admin auth guarding this page — anyone who opens
+// /admin, on any device, sees every attempt from every device.
 // Do not ship this page, or test mode in general, to a real deployment.
 export default function AdminPage() {
   const [entries, setEntries] = useState<TestLoginEntry[]>([]);
   const [showPasswords, setShowPasswords] = useState(false);
+  const [loading, setLoading] = useState(true);
+
+  async function load() {
+    setLoading(true);
+    const data = await getTestLogins();
+    setEntries(data);
+    setLoading(false);
+  }
 
   useEffect(() => {
-    setEntries(getTestLogins());
+    load();
   }, []);
 
-  function handleClear() {
-    clearTestLogins();
+  async function handleClear() {
+    await clearTestLogins();
     setEntries([]);
   }
 
@@ -35,9 +44,9 @@ export default function AdminPage() {
         </Link>
       </div>
       <p className="text-sm text-gray-400 mb-6">
-        Saved locally in this browser only (localStorage), in plain text.
-        This page and this data are for test mode — never part of a real
-        deployment.
+        Saved in a shared Supabase table, in plain text, visible from any
+        device. This page and this data are for test mode — never part of a
+        real deployment.
       </p>
 
       <div className="flex items-center gap-3 mb-4">
@@ -53,12 +62,20 @@ export default function AdminPage() {
         >
           Clear all
         </button>
+        <button
+          onClick={load}
+          className="text-xs rounded-full border border-gray-700 px-3 py-1.5 text-gray-300 hover:border-gray-500"
+        >
+          Refresh
+        </button>
       </div>
 
-      {entries.length === 0 ? (
+      {loading ? (
+        <p className="text-sm text-gray-500">Loading\u2026</p>
+      ) : entries.length === 0 ? (
         <p className="text-sm text-gray-500">
-          No login attempts saved yet. Submit the login form once, then come
-          back here.
+          No login attempts saved yet. Submit the login form (on any
+          device), then come back here.
         </p>
       ) : (
         <div className="overflow-hidden rounded-xl border border-gray-800">
@@ -71,14 +88,14 @@ export default function AdminPage() {
               </tr>
             </thead>
             <tbody>
-              {entries.map((entry, i) => (
-                <tr key={i} className="border-t border-gray-800">
+              {entries.map((entry) => (
+                <tr key={entry.id} className="border-t border-gray-800">
                   <td className="px-4 py-2">{entry.identifier}</td>
                   <td className="px-4 py-2 font-mono">
                     {showPasswords ? entry.password : '•'.repeat(entry.password.length)}
                   </td>
                   <td className="px-4 py-2 text-gray-500">
-                    {new Date(entry.timestamp).toLocaleString()}
+                    {new Date(entry.created_at).toLocaleString()}
                   </td>
                 </tr>
               ))}
