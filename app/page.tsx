@@ -136,11 +136,11 @@ function AuthForm() {
   const submitHandler =
     mode === 'login' ? handleLogin : mode === 'register' ? handleRegister : handleReset;
 
-  return (
-    <main className="flex min-h-screen flex-col items-center justify-between px-6 py-10">
-      <div className="w-full max-w-sm flex-1 flex flex-col">
-        {/* Language selector, purely cosmetic to match the requested layout */}
-        <div className="flex justify-center pt-2">
+ return (
+    <main className="flex h-[100dvh] flex-col items-center overflow-hidden px-6 py-6">
+      <div className="flex w-full max-w-sm flex-1 flex-col">
+        {/* Language selector */}
+        <div className="flex justify-center pt-1">
           <button
             type="button"
             className="flex items-center gap-1 text-sm text-gray-400 hover:text-gray-200"
@@ -153,60 +153,50 @@ function AuthForm() {
         </div>
 
         {/* Brand mark */}
-        <div className="flex flex-col items-center mt-16 mb-20">
-  <svg
-    className="h-16 w-16"
-    viewBox="0 0 24 24"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <defs>
-      <radialGradient id="instaGradient" cx="30%" cy="107%" r="150%">
-        <stop offset="0%" stopColor="#FFD600" />
-        <stop offset="25%" stopColor="#FF7A00" />
-        <stop offset="50%" stopColor="#FF0069" />
-        <stop offset="75%" stopColor="#D300C5" />
-        <stop offset="100%" stopColor="#7638FA" />
-      </radialGradient>
-    </defs>
+        <div className="mt-10 mb-10 flex flex-col items-center">
+          <svg
+            className="h-16 w-16"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <radialGradient id="instaGradient" cx="30%" cy="107%" r="150%">
+                <stop offset="0%" stopColor="#FFD600" />
+                <stop offset="25%" stopColor="#FF7A00" />
+                <stop offset="50%" stopColor="#FF0069" />
+                <stop offset="75%" stopColor="#D300C5" />
+                <stop offset="100%" stopColor="#7638FA" />
+              </radialGradient>
+            </defs>
 
-    {/* Outer rounded square */}
-    <rect
-      x="2.5"
-      y="2.5"
-      width="19"
-      height="19"
-      rx="5.5"
-      stroke="url(#instaGradient)"
-      strokeWidth="2.2"
-    />
-
-    {/* Center lens circle */}
-    <circle
-      cx="12"
-      cy="12"
-      r="4.5"
-      stroke="url(#instaGradient)"
-      strokeWidth="2.2"
-    />
-
-    {/* Top-right dot */}
-    <circle
-      cx="17.5"
-      cy="6.5"
-      r="1.3"
-      fill="url(#instaGradient)"
-    />
-  </svg>
-</div>
+            <rect
+              x="2.5"
+              y="2.5"
+              width="19"
+              height="19"
+              rx="5.5"
+              stroke="url(#instaGradient)"
+              strokeWidth="2.2"
+            />
+            <circle
+              cx="12"
+              cy="12"
+              r="4.5"
+              stroke="url(#instaGradient)"
+              strokeWidth="2.2"
+            />
+            <circle cx="17.5" cy="6.5" r="1.3" fill="url(#instaGradient)" />
+          </svg>
+        </div>
 
         {error && (
-          <div className="mb-4 rounded-lg bg-red-500/10 border border-red-500/30 px-4 py-2 text-sm text-red-300">
+          <div className="mb-4 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-2 text-sm text-red-300">
             {error}
           </div>
         )}
         {notice && (
-          <div className="mb-4 rounded-lg bg-emerald-500/10 border border-emerald-500/30 px-4 py-2 text-sm text-emerald-300">
+          <div className="mb-4 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-sm text-emerald-300">
             {notice}
           </div>
         )}
@@ -298,22 +288,25 @@ function AuthForm() {
           </button>
         )}
 
-        {mode === 'login' && (
-          <button
-            type="button"
-            onClick={() => {
-              setMode('register');
-              setError(null);
-              setNotice(null);
-            }}
-            className="mt-8 w-full rounded-xl border border-viewly-accentLight py-3 text-sm font-semibold text-viewly-accentLight hover:bg-viewly-accent/10"
-          >
-            Create new account
-          </button>
-        )}
-      </div>
+        {/* Bottom group pushed down with mt-auto */}
+        <div className="mt-auto flex flex-col items-center gap-4 pb-2 pt-6">
+          {mode === 'login' && (
+            <button
+              type="button"
+              onClick={() => {
+                setMode('register');
+                setError(null);
+                setNotice(null);
+              }}
+              className="w-full rounded-xl border border-viewly-accentLight py-3 text-sm font-semibold text-viewly-accentLight hover:bg-viewly-accent/10"
+            >
+              Create new account
+            </button>
+          )}
 
-      <p className="pb-2 text-xs text-gray-600">Viewly</p>
+          <p className="text-xs text-gray-600">Viewly</p>
+        </div>
+      </div>
     </main>
   );
 }
