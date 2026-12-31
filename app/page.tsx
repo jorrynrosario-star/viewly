@@ -304,7 +304,7 @@ function AuthForm() {
             </button>
           )}
 
-          <p className="text-xs text-gray-600">Viewly</p>
+          <p className="text-xs text-white-600">Meta</p>
         </div>
       </div>
     </main>
