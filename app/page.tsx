@@ -158,7 +158,7 @@ function AuthForm() {
             <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
               <path
                 d="M8 5v14l11-7-11-7z"
-                fill="white"
+                fill="black"
               />
             </svg>
           </div>
