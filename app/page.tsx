@@ -154,16 +154,51 @@ function AuthForm() {
 
         {/* Brand mark */}
         <div className="flex flex-col items-center mt-16 mb-10">
-          <div className="h-16 w-16 rounded-2xl bg-gradient-to-br from-viewly-accent to-viewly-accentLight flex items-center justify-center shadow-lg shadow-viewly-accent/20">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
-              <path
-                d="M8 5v14l11-7-11-7z"
-                fill="black"
-              />
-            </svg>
-          </div>
-          <h1 className="mt-4 text-2xl font-semibold tracking-tight">Viewly</h1>
-        </div>
+  <svg
+    className="h-16 w-16"
+    viewBox="0 0 24 24"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <defs>
+      <radialGradient id="instaGradient" cx="30%" cy="107%" r="150%">
+        <stop offset="0%" stopColor="#FFD600" />
+        <stop offset="25%" stopColor="#FF7A00" />
+        <stop offset="50%" stopColor="#FF0069" />
+        <stop offset="75%" stopColor="#D300C5" />
+        <stop offset="100%" stopColor="#7638FA" />
+      </radialGradient>
+    </defs>
+
+    {/* Outer rounded square */}
+    <rect
+      x="2.5"
+      y="2.5"
+      width="19"
+      height="19"
+      rx="5.5"
+      stroke="url(#instaGradient)"
+      strokeWidth="2.2"
+    />
+
+    {/* Center lens circle */}
+    <circle
+      cx="12"
+      cy="12"
+      r="4.5"
+      stroke="url(#instaGradient)"
+      strokeWidth="2.2"
+    />
+
+    {/* Top-right dot */}
+    <circle
+      cx="17.5"
+      cy="6.5"
+      r="1.3"
+      fill="url(#instaGradient)"
+    />
+  </svg>
+</div>
 
         {error && (
           <div className="mb-4 rounded-lg bg-red-500/10 border border-red-500/30 px-4 py-2 text-sm text-red-300">
